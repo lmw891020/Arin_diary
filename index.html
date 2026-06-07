@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 모바일 전체화면 + 확대 방지 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FCEAF0">
+<!-- 홈 화면에 추가하면 전체화면 앱처럼 열림 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아린이네 가족일기">
+<title>아린이네 가족일기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='88'%3E%F0%9F%8C%9E%3C/text%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#FCEAF0;overflow:hidden;}
+  /* 로딩 중 보이는 배경 (아이프레임이 뜨면 그 위를 덮음) */
+  #loading{
+    position:fixed; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px;
+    background:linear-gradient(180deg,#FFD7B0 0%,#FFC2D6 55%,#FCEAF0 100%);
+    font-family:-apple-system,'Noto Sans KR',sans-serif; color:#C96A86;
+    z-index:1;
+  }
+  #loading .emo{font-size:64px; animation:bob 2s ease-in-out infinite;}
+  #loading .t{font-size:18px; font-weight:700;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  /* 앱 화면 (구글 웹앱을 그대로 띄움) */
+  #frame{
+    position:fixed; inset:0; width:100%; height:100%; border:0;
+    z-index:2; opacity:0; transition:opacity .4s ease; background:#FCEAF0;
+  }
+  #frame.ready{opacity:1;}
+</style>
+</head>
+<body>
+  <div id="loading">
+    <div class="emo">🌞</div>
+    <div class="t">아린이네 가족일기 여는 중…</div>
+  </div>
+
+  <iframe
+    id="frame"
+    src="https://script.google.com/macros/s/AKfycbycbaY0WCl6x_dXJI8bz5S0erD75d9WzijtELTc3YT85F5JmzYZqpQjNA0AMxx__FJhNw/exec"
+    allow="clipboard-read; clipboard-write; camera; microphone; fullscreen"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  <script>
+    // 아이프레임 로딩이 끝나면 부드럽게 보여주기
+    var f = document.getElementById('frame');
+    f.addEventListener('load', function () { f.classList.add('ready'); });
+    // 혹시 load 이벤트가 안 와도 3초 뒤엔 무조건 표시
+    setTimeout(function () { f.classList.add('ready'); }, 3000);
+  </script>
+</body>
+</html>
